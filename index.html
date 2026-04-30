@@ -17,7 +17,82 @@
     margin-top: 0 !important;
     padding-top: 0 !important;
 }
-        
+        /* Contenedor principal */
+.hero-section {
+    text-align: center;
+    padding: 20px 10px;
+    position: relative; /* Para controlar el flujo */
+    overflow: hidden;   /* Evita que los adornos se salgan de la pantalla */
+}
+
+/* 1. El título */
+.titulo-cancion {
+    font-family: 'Dancing Script', cursive;
+    font-size: 2rem;
+    color: #2d5a4a; /* Verde oscuro */
+    margin-bottom: 20px; /* Espacio abajo del título */
+    z-index: 5;
+    position: relative;
+}
+
+/* 2. El Reproductor Amarillo */
+.music-player {
+    background: #ffd700; /* Amarillo dorado */
+    border-radius: 50px;
+    padding: 15px 30px;
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    gap: 20px;
+    margin-bottom: 40px; /* ️ IMPORTANTE: Empuja todo lo que esté abajo */
+    box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+    position: relative;
+    z-index: 10; /* ⬅️ MUY IMPORTANTE: Mantiene el reproductor POR ENCIMA de los adornos */
+}
+
+/* 3. Los Adornos (Estrellas/Fondo) */
+.decoraciones-container {
+    position: relative;
+    width: 100%;
+    height: 150px; /* Altura para las estrellas */
+    margin-top: -10px; /* Ajuste fino para acercarlo al reproductor sin tocarlo */
+    z-index: 1; /* ⬅️ Abajo del reproductor */
+}
+
+.adorno-estrellas {
+    width: 80%; /* Ajusta el tamaño de las estrellas para que no sean gigantes */
+    max-width: 300px;
+    display: block;
+    margin: 0 auto; /* Centra las estrellas */
+}
+
+/* Fondo blob decorativo (si lo tienes) */
+.fondo-blob {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 200px;
+    height: 200px;
+    background-color: rgba(152, 216, 200, 0.2); /* Color celeste suave */
+    border-radius: 50%;
+    z-index: -1; /* Detrás de las estrellas */
+}
+
+/* 4. La Foto */
+.foto-container {
+    position: relative;
+    z-index: 5;
+    margin-top: -30px; /* Esto hace que la foto suba un poco sobre las estrellas (efecto capa) */
+}
+
+.foto-container img {
+    width: 60%;
+    max-width: 250px;
+    border-radius: 20px;
+    box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+    border: 4px solid #fff;
+}
  
         body {
             background: linear-gradient(135deg, #f5f0e8 0%, #faf6f1 100%);
@@ -204,7 +279,7 @@
             position: flex; inset: 0; opacity: 0; cursor: pointer; width: 100%; height: 100%;
         }
         .hero h2 {transform: translateY(15px);font-family: 'Dancing Script', cursive; font-size: 2.5rem; color: #2d5a4a; margin: 2rem 0 1rem; }
-        .hero .subtitle { transform: translateY(10px); font-size: 4rem; color: #d4af37; margin-bottom: 0.5rem; }
+        .hero .subtitle { font-family: 'Dancing Script'; transform: translateY(10px); font-size: 4rem; color: #d4af37; margin-bottom: 0.5rem; }
 
        
         /* ── COUNTDOWN ── */
